@@ -1,0 +1,137 @@
+# 🛠️ Rehab Analyzer — Deploy & Share Guide
+
+Total time: **~10 minutes**. No coding required.
+
+---
+
+## What You Have
+
+A complete React app that runs in any browser. Each user's deals are saved privately to their own device via browser localStorage. No backend, no monthly fees, no maintenance.
+
+---
+
+## 🚀 Step 1: Deploy to Vercel (5 min)
+
+### Option A — Drag & Drop (Easiest)
+
+1. Go to **https://vercel.com/signup** → sign up with email or GitHub (free)
+2. Once logged in, go to **https://vercel.com/new**
+3. Look for the **"Deploy a template"** section → scroll down to find or search for **"Other"**
+4. Look for the option to **"Drop your project here"** (or click **"Import Project"** → **"Upload"**)
+5. **Drag the entire `rehab-analyzer` folder** into the upload zone (the WHOLE folder, not just the files inside)
+6. Vercel auto-detects: **Framework: Vite** ✅ (don't change settings)
+7. Click **"Deploy"**
+8. Wait ~60 seconds. You'll get a URL like:
+
+   `https://rehab-analyzer-abc123.vercel.app`
+
+That's your live tool. Bookmark it.
+
+### Option B — Via GitHub (Best long-term)
+
+If you want the option to push updates later, upload the folder to a GitHub repo first:
+1. Create free GitHub account → new repo named `rehab-analyzer`
+2. Drag the `rehab-analyzer` folder contents into the repo (use GitHub's web upload)
+3. In Vercel, click **"Import Git Repository"** → select your repo
+4. Click **"Deploy"**
+
+GitHub method = future updates auto-deploy when you change the code.
+
+---
+
+## 🎨 Step 2: Get a Custom URL (Optional, 2 min)
+
+Default Vercel URL works fine. But you can get a cleaner one:
+
+**Free option:** In Vercel dashboard → Settings → Domains → rename your project to something like `rivvn-rehab` → URL becomes `rivvn-rehab.vercel.app`
+
+**Paid option (~$12/year):** Buy a domain like `rehab.rivvn.com` from Namecheap or Google Domains → add it in Vercel → Settings → Domains → follow the DNS instructions Vercel shows you.
+
+---
+
+## 🔌 Step 3: Embed in GHL (3 min)
+
+This puts the tool inside your GHL sidebar so your team accesses it without leaving the CRM.
+
+### For a single sub-account:
+
+1. In GHL, switch to the sub-account where you want the tool
+2. Go to **Settings** (gear icon, bottom left)
+3. Find **"Custom Menu Links"** in the left settings menu
+4. Click **"+ Add Custom Link"**
+5. Fill in:
+   - **Name:** `Rehab Analyzer`
+   - **URL:** Paste your Vercel URL (e.g., `https://rehab-analyzer-abc123.vercel.app`)
+   - **Icon:** Pick a hammer or wrench icon
+   - **Open in:** Select **"Iframe"** (this opens it inside GHL, not a new tab)
+   - **Show on:** Sub-account (or Agency if you want it everywhere)
+   - **Permissions:** Select which user roles see it (Admin / User / etc.)
+6. **Save**
+
+Refresh GHL. **"Rehab Analyzer"** now appears in your left sidebar. Click it → tool opens inside GHL.
+
+### For agency-wide (all sub-accounts):
+
+Go to **Agency settings** → **Custom Menu Links** → same steps above, but it'll appear across every sub-account.
+
+---
+
+## 👥 Step 4: Share With Your Team
+
+### If embedded in GHL:
+- Just give team members access to the GHL sub-account
+- "Rehab Analyzer" appears in their sidebar automatically
+- Make sure their user role is included in the Custom Menu Link permissions
+
+### If using direct URL:
+- Share the Vercel URL via Slack/email/text
+- Tell them to bookmark on phone home screen (Safari "Add to Home Screen" / Chrome "Install App") for app-like experience
+- Each person's deals are saved to **their own device only** — private by design
+
+---
+
+## ⚠️ Important Notes for Your Team
+
+**localStorage = private per device per browser**, which means:
+- Deals saved on your phone won't appear on your laptop
+- Deals on Chrome won't appear on Safari
+- Clearing browser data deletes deals
+- Each team member has their own private deal list
+
+**This is good for:**
+- Each person triaging their own MLS feed
+- Privacy (your deals aren't on a server)
+- Speed (no backend = instant load)
+- Zero cost
+
+**This is bad for:**
+- Shared team pipeline (where everyone sees the same deals)
+- Cross-device access for the same user
+
+If you ever need shared deals, we'll add Firebase or wire it to GHL's API as a Phase 2.
+
+**Backup recommendation:** Use the **CSV Export** button (top right of deal list) once a week. Save the CSV to Google Drive. That's your insurance against device loss or browser clear.
+
+---
+
+## 🔧 If Something Breaks
+
+| Problem | Fix |
+|---|---|
+| Won't load in GHL iframe | Check `vercel.json` is in your upload — it tells the browser iframe embedding is allowed |
+| Tool loads but blank | Hard refresh (Cmd+Shift+R / Ctrl+Shift+R) — Vercel sometimes caches the old version |
+| Deals disappeared | Check if you're on the same browser/device. localStorage is per-browser. |
+| Can't see "Custom Menu Links" in GHL | You may need agency-level permissions — ask your GHL admin |
+| Deploy fails | Make sure you uploaded the WHOLE folder, including `package.json`, `vite.config.js`, and `src/` |
+
+---
+
+## 📈 Future Phases (When You're Ready)
+
+**Phase 2:** Wire to GHL API → tool writes deals directly to GHL Opportunities pipeline. Estimated build time: 2–4 hours.
+
+**Phase 3:** Add shared team database (Firebase) → everyone sees same deals in real-time. Estimated build time: 30–45 min.
+
+**Phase 4:** Custom branding (your colors, your logo, your domain). Quick wins anytime.
+
+Don't build any of these until you've used the v1 tool on real deals for at least 2 weeks. Use first, optimize second.

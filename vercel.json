@@ -1,0 +1,52 @@
+# Rehab Analyzer — Cleveland NE Ohio
+
+Solo-operator fix-and-flip deal triage tool. Pre-offer + walkthrough modes.
+Built for Cleveland metro 2026 labor + material rates.
+
+## Quick Start
+
+**Just deploy it:** See `DEPLOY_GUIDE.md` for the 10-minute Vercel deploy + GHL embed walkthrough.
+
+## What It Does
+
+- **Pre-Offer Triage:** Analyze deals from listing photos in 60 seconds → Green/Yellow/Red call
+- **Walkthrough Mode:** On-site scope capture with 13 cost categories, ~95 line items
+- **Auto Risk Engine:** Year-built triggers reserves for knob-and-tube, galvanized plumbing, lead, asbestos
+- **4-Tier Material Grades:** Rental (Tier 1) → Luxury (Tier 4)
+- **24 Cleveland neighborhoods** with ARV bands and tier suggestions
+- **70% Rule** auto-calc with max offer + spread
+- **Browser localStorage** — deals saved privately per device
+
+## Run Locally (Optional)
+
+```bash
+npm install
+npm run dev
+```
+
+Opens at http://localhost:5173
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+Outputs to `dist/` folder.
+
+## Deploy
+
+Just upload this folder to Vercel. See `DEPLOY_GUIDE.md`.
+
+## Tech
+
+- React 18 + Vite
+- Tailwind CSS
+- Lucide React (icons)
+- localStorage (no backend required)
+
+## Updating the Tool
+
+Edit `src/App.jsx` → push to GitHub → Vercel auto-deploys (if using GitHub method).
+
+For drag-and-drop deploys, just re-upload the folder to Vercel — it'll deploy a new version at the same URL.
